@@ -1,0 +1,1141 @@
+<style>
+  :root{
+    --red:#EF4444; --red-dark:#DC2626; --red-ink:#7F1D1D;
+    --blue:#3B82F6; --blue-dark:#2563EB; --blue-ink:#1E3A8A;
+    --yellow:#FBBF24; --yellow-dark:#B45309;
+    --green:#22C55E; --green-dark:#15803D;
+    --ink:#111827; --ink-soft:#1F2937; --ink-fade:#4B5563;
+    --paper:#FFFFFF; --mist:#F5F6F8; --mist-deep:#EDEFF3; --line:#E4E7EC;
+    --font-display: ui-rounded, "Segoe UI Rounded", "Baloo 2", "Segoe UI", system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    --shadow-sm: 0 1px 2px rgba(17,24,39,.06), 0 1px 1px rgba(17,24,39,.04);
+    --shadow-md: 0 8px 24px rgba(17,24,39,.10), 0 2px 6px rgba(17,24,39,.06);
+    --shadow-lg: 0 20px 48px rgba(17,24,39,.16), 0 6px 16px rgba(17,24,39,.08);
+    --radius: 18px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body);
+    line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3,h4{ margin:0; font-family:var(--font-display); }
+  p{ margin:0; }
+  section{ position:relative; }
+  .container{ width:100%; max-width:1180px; margin:0 auto; padding:0 24px; }
+  .trucks-grid > *, .mart-grid > *, .loc-grid > *, .mart-icons > *,
+  .truck-map-block > *, .torii-grid > *, .pillars-grid > *, .events-grid > *,
+  .shop-grid > *, .events-strip > * { min-width:0; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono);
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+    color:var(--red-dark); background:rgba(239,68,68,.09); border:1px solid rgba(239,68,68,.22);
+    padding:6px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .eyebrow.blue{ color:var(--blue-dark); background:rgba(59,130,246,.09); border-color:rgba(59,130,246,.22); }
+  .eyebrow.green{ color:var(--green-dark); background:rgba(34,197,94,.09); border-color:rgba(34,197,94,.22); }
+  .eyebrow::before{ content:"◆"; font-size:9px; }
+  h2.section-title{
+    font-size:clamp(30px,4vw,44px); font-weight:800; letter-spacing:-.01em; color:var(--ink);
+    margin-bottom:14px;
+  }
+  .section-sub{ font-size:17px; color:var(--ink-fade); max-width:640px; margin-bottom:44px; }
+  .center{ text-align:center; margin-left:auto; margin-right:auto; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ---------- Comic outline headline (echoes the real Zona Safari logo lettering) ---------- */
+  .comic-outline{
+    color:var(--yellow); font-weight:900;
+    -webkit-text-stroke: 2px var(--blue-ink);
+    text-shadow:
+      -2px -2px 0 var(--blue-ink), 2px -2px 0 var(--blue-ink),
+      -2px 2px 0 var(--blue-ink), 2px 2px 0 var(--blue-ink),
+      0 6px 0 rgba(17,24,39,.35);
+    letter-spacing:-.01em;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; font-family:var(--font-mono);
+    font-weight:700; font-size:14.5px; letter-spacing:.03em; text-decoration:none;
+    padding:14px 26px; border-radius:12px; border:3px solid var(--ink); cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  .btn:active{ transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+  .btn-primary{ background:var(--yellow); color:var(--ink); }
+  .btn-primary:hover{ background:#FFD34D; }
+  .btn-ghost{ background:var(--ink); color:var(--yellow); border-color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink-soft); }
+  .btn-cursor{ display:inline-block; animation:cursorBlink 1s steps(1) infinite; }
+  @keyframes cursorBlink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+
+  /* ---------- HUD Navbar ---------- */
+  .navwrap{ position:fixed; top:14px; left:0; right:0; z-index:60; display:flex; justify-content:center; padding:0 16px; }
+  .navbar{
+    width:100%; max-width:1180px; display:flex; align-items:center; gap:18px;
+    background:rgba(17,24,39,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:9px 16px; box-shadow:var(--shadow-lg);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; background:none; border:none; cursor:pointer; }
+  .brand img{ width:38px; height:38px; border-radius:50%; border:2px solid var(--yellow); object-fit:cover; }
+  .brand span{ font-family:var(--font-display); font-weight:800; color:#fff; font-size:16.5px; letter-spacing:-.01em; }
+  .navlinks{ display:flex; gap:4px; margin:0 auto; }
+  .navlinks a{
+    color:#D1D5DB; text-decoration:none; font-size:13.5px; font-weight:600; padding:9px 13px;
+    border-radius:9px; transition:background .15s ease, color .15s ease;
+  }
+  .navlinks a:hover{ background:rgba(255,255,255,.08); color:#fff; }
+  .navlinks a.active-tab{ background:rgba(251,191,36,.16); color:#FDE68A; }
+  .status-pill{
+    display:flex; align-items:center; gap:8px; background:rgba(34,197,94,.14); border:1px solid rgba(34,197,94,.4);
+    color:#86EFAC; font-family:var(--font-mono); font-size:11.5px; font-weight:700; letter-spacing:.05em;
+    padding:7px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .status-dot{ width:8px; height:8px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 0 rgba(34,197,94,.6); animation:pulseDot 1.8s infinite; }
+  @keyframes pulseDot{ 0%{box-shadow:0 0 0 0 rgba(34,197,94,.55);} 70%{box-shadow:0 0 0 7px rgba(34,197,94,0);} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+  .nav-toggle{ display:none; background:none; border:none; color:#fff; cursor:pointer; padding:6px; }
+  .nav-toggle svg{ width:24px; height:24px; }
+
+  @media (max-width:880px){
+    .navlinks{ position:fixed; top:76px; left:16px; right:16px; background:rgba(17,24,39,.97); border-radius:16px;
+      flex-direction:column; padding:10px; gap:2px; display:none; box-shadow:var(--shadow-lg); }
+    .navlinks.open{ display:flex; }
+    .navlinks a{ padding:12px 14px; }
+    .nav-toggle{ display:inline-flex; }
+    .status-pill span.status-hours{ display:none; }
+  }
+  @media (max-width:400px){
+    .navwrap{ padding:0 10px; }
+    .navbar{ gap:8px; padding:8px 10px; }
+    .brand{ gap:7px; }
+    .brand img{ width:30px; height:30px; }
+    .brand span{ font-size:13.5px; }
+    .status-pill{ display:none; }
+  }
+
+  /* ---------- SPA page system + screen-fade transition ---------- */
+  .page{ display:none; }
+  .page.active{ display:block; animation:pageFadeIn .4s ease; }
+  @keyframes pageFadeIn{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:translateY(0);} }
+  .screen-fade{
+    position:fixed; inset:0; z-index:500; background:var(--ink); opacity:0; pointer-events:none;
+    transition:opacity .26s ease;
+  }
+  .screen-fade.show{ opacity:1; }
+  .page-head{ padding-top:150px; padding-bottom:8px; }
+  @media (max-width:640px){ .page-head{ padding-top:118px; padding-bottom:2px; } }
+
+  /* ---------- Hero (Home only) ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:flex-end;
+    background-size:cover; background-position:center 70%; isolation:isolate;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:0;
+    background:linear-gradient(180deg, rgba(17,24,39,.35) 0%, rgba(17,24,39,.55) 45%, rgba(17,24,39,.94) 100%);
+  }
+  .hero-inner{ position:relative; z-index:1; width:100%; padding:170px 24px 90px; max-width:1180px; margin:0 auto; }
+  .hero-eyebrow{
+    font-family:var(--font-mono); color:#FDE68A; font-size:13px; letter-spacing:.16em; text-transform:uppercase;
+    font-weight:700; margin-bottom:18px; display:inline-block; border-bottom:2px solid rgba(253,230,138,.4); padding-bottom:6px;
+  }
+  .hero h1{ font-size:clamp(40px,7vw,74px); line-height:1.03; margin-bottom:18px; }
+  .hero-sub{ color:#F3F4F6; font-size:clamp(18px,2.4vw,23px); font-weight:600; max-width:640px; margin-bottom:14px; }
+  .hero-text{ color:#D1D5DB; font-size:16px; max-width:600px; margin-bottom:34px; }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; }
+  .scroll-cue{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:1; color:#E5E7EB;
+    display:flex; flex-direction:column; align-items:center; gap:4px; font-family:var(--font-mono); font-size:11px;
+    letter-spacing:.1em; animation:floatCue 2.2s ease-in-out infinite;
+  }
+  @keyframes floatCue{ 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,6px);} }
+
+  /* ---------- Real Town Map photo (Food Trucks) + interaction overlay ---------- */
+  .truck-map-block{ display:grid; grid-template-columns:3fr 2fr; gap:28px; align-items:stretch; }
+  @media (max-width:820px){ .truck-map-block{ grid-template-columns:1fr; } }
+
+  .map-corner{
+    position:absolute; width:13px; height:13px; border-radius:50%; z-index:2;
+    background:radial-gradient(circle at 35% 30%, #f0e0bd, #8a6b45 60%, #40290f 100%);
+    box-shadow:inset 0 0 2px rgba(0,0,0,.6), 0 1px 1px rgba(0,0,0,.4);
+  }
+  .map-corner.tl{ top:9px; left:9px; } .map-corner.tr{ top:9px; right:9px; }
+  .map-corner.bl{ bottom:28px; left:9px; } .map-corner.br{ bottom:28px; right:9px; }
+
+  .map-screen{
+    position:relative; aspect-ratio:1629/656; border-radius:14px; overflow:hidden; box-shadow:var(--shadow-lg);
+  }
+  .town-map-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+
+  .truck-pin{
+    position:absolute; transform:translate(-50%,-50%); background:none; border:none; padding:0; cursor:pointer; z-index:3;
+  }
+  .pin-pointer{
+    position:absolute; bottom:calc(100% + 4px); left:50%; transform:translate(-50%,0); font-size:20px; opacity:0;
+    pointer-events:none; animation:pointerBob 1s ease-in-out infinite;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));
+  }
+  @media (max-width:560px){ .pin-pointer{ font-size:15px; } }
+  .truck-pin.is-active .pin-pointer{ opacity:1; }
+  @keyframes pointerBob{ 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,7px);} }
+  .pin-inner{ position:relative; display:block; width:100%; height:100%; }
+  .pin-glow{
+    position:absolute; inset:-6%; border-radius:50%; opacity:0; pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(251,191,36,.5), rgba(251,191,36,.12) 55%, transparent 78%);
+  }
+  .truck-pin:hover .pin-glow, .truck-pin.is-active .pin-glow{ opacity:1; }
+  .truck-pin.is-active .pin-inner{ transform:scale(1.06); }
+  .truck-pin.hit .pin-inner{ animation:pinBounce .6s ease; }
+  .truck-pin.hit .pin-glow{ animation:pinFlash .5s ease-out; }
+  @keyframes pinBounce{
+    0%{ transform:scale(1); } 30%{ transform:translateY(-10%) scale(1.16); }
+    55%{ transform:translateY(0) scale(.95); } 75%{ transform:translateY(-4%) scale(1.04); } 100%{ transform:scale(1); }
+  }
+  @keyframes pinFlash{ 0%{ opacity:.4; transform:scale(1);} 45%{ opacity:.9; transform:scale(1.3);} 100%{ opacity:0; transform:scale(1.6);} }
+  .pin-label{
+    position:absolute; top:calc(100% + 4px); left:50%; transform:translateX(-50%); opacity:0; transition:opacity .15s ease;
+    font-family:var(--font-mono); font-size:11px; font-weight:700; color:#fff; background:rgba(17,24,39,.85);
+    padding:2px 8px; border-radius:6px; white-space:nowrap; pointer-events:none;
+  }
+  .truck-pin:hover .pin-label, .truck-pin.is-active .pin-label{ opacity:1; }
+  .encounter-tag{
+    position:absolute; bottom:calc(100% + 6px); left:50%; transform:translate(-50%,6px); opacity:0;
+    background:var(--ink); color:var(--yellow); font-family:var(--font-mono); font-size:11px; font-weight:700;
+    padding:5px 10px; border-radius:8px; white-space:nowrap; transition:opacity .2s ease, transform .2s ease; pointer-events:none;
+    border:2px solid var(--yellow); z-index:4;
+  }
+  .encounter-tag.show{ opacity:1; transform:translate(-50%,0); }
+
+  /* Food truck list — parchment scroll panel, matching the map's wooden frame */
+  .truck-list-panel{
+    position:relative; padding:14px; border-radius:22px; height:100%;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.06) 0 2px, transparent 2px 7px),
+      linear-gradient(160deg,#9c6b3f,#6b4423 55%,#4a3018);
+    border:2px solid #3a2414; box-shadow:var(--shadow-lg);
+  }
+  .truck-list{
+    display:flex; flex-direction:column; gap:10px; background:#FBF3DE; border:5px solid #1c1208; border-radius:11px;
+    box-shadow: inset 0 0 0 3px #EFDDB8, inset 0 4px 12px rgba(0,0,0,.25); padding:14px;
+  }
+  .truck-list button{
+    position:relative; width:100%; text-align:left; display:flex; align-items:center; gap:12px;
+    background:#F3E6C4; border:2px solid #8a6b45; border-radius:10px; padding:11px 40px 11px 14px; cursor:pointer;
+    transition:transform .15s ease; font-family:var(--font-body); overflow:hidden;
+  }
+  .truck-list button .list-icon{
+    width:30px; height:30px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:16px; background:#fff; border:2px solid var(--ink);
+  }
+  .truck-list button .list-text{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .truck-list button strong{ font-size:14px; text-transform:uppercase; letter-spacing:.02em; }
+  .truck-list button span{ font-size:12px; color:var(--ink-fade); font-family:var(--font-mono); }
+  .truck-list button .hand-cursor{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%) scale(0); font-size:20px;
+    transform-origin:center; opacity:0;
+  }
+  .truck-list button.is-active .hand-cursor{ transform:translateY(-50%) scale(1); opacity:1; }
+  .truck-list button:hover{ transform:translateX(3px); }
+  .truck-list button.is-active{ background:#FFEBB0; border-color:var(--yellow-dark); }
+  @media (max-width:820px){
+    .truck-list{ flex-direction:row; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px; -webkit-overflow-scrolling:touch; }
+    .truck-list button{ flex:0 0 200px; scroll-snap-align:start; }
+  }
+
+  .mystery-note{ margin-top:28px; border:2px dashed var(--line); border-radius:14px; padding:18px 20px; background:var(--mist); }
+  .mystery-note strong{ display:block; font-size:15px; margin-bottom:6px; }
+  .mystery-note p{ font-size:13.5px; color:var(--ink-fade); }
+
+  /* ---------- Poké Mart intro (dedicated page + Home teaser share these) ---------- */
+  .mart-section{ background:var(--ink); color:#fff; }
+  .mart-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center; }
+  @media (max-width:900px){ .mart-grid{ grid-template-columns:1fr; } }
+  .mart-photo-frame{
+    border-radius:var(--radius); overflow:hidden; border:3px solid var(--blue); box-shadow:var(--shadow-lg); position:relative;
+  }
+  .mart-photo-frame::before{
+    content:"MART"; position:absolute; top:14px; left:14px; background:var(--blue); color:#fff; font-family:var(--font-mono);
+    font-weight:800; font-size:12px; letter-spacing:.1em; padding:6px 12px; border-radius:8px; z-index:2;
+  }
+  .mart-copy p{ color:#D1D5DB; font-size:16px; margin-bottom:26px; }
+  .mart-copy .section-title{ color:#fff; }
+  .mart-copy .eyebrow{ color:#93C5FD; background:rgba(59,130,246,.15); border-color:rgba(59,130,246,.35); }
+  .mart-icons{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .mart-icon-card{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:16px; display:flex; gap:12px; align-items:flex-start; }
+  .mart-icon-card svg{ width:26px; height:26px; color:var(--yellow); flex-shrink:0; }
+  .mart-icon-card strong{ display:block; font-size:14px; margin-bottom:2px; }
+  .mart-icon-card span{ font-size:12.5px; color:#9CA3AF; }
+  .mart-shopnote{ margin-top:22px; font-size:13.5px; color:#9CA3AF; }
+  .mart-shopnote a{ color:var(--yellow); text-decoration:none; font-weight:700; }
+
+  /* ---------- Poké Mart product catalog ---------- */
+  .shop-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; }
+  .shop-card{ background:var(--paper); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .2s ease, box-shadow .2s ease; display:flex; flex-direction:column; }
+  .shop-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .shop-card.is-out{ opacity:.6; }
+  .shop-art{ height:104px; display:flex; align-items:center; justify-content:center; color:#fff; }
+  .shop-art svg{ width:40px; height:40px; }
+  .shop-art.nintendo{ background:linear-gradient(135deg,#EF4444,#B91C1C); }
+  .shop-art.hp{ background:linear-gradient(135deg,#78350F,#451A03); }
+  .shop-art.lotr{ background:linear-gradient(135deg,#166534,#14532D); }
+  .shop-body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .shop-cat{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-fade); font-weight:700; }
+  .shop-body h3{ font-size:16px; font-weight:800; }
+  .shop-body p{ font-size:13px; color:var(--ink-fade); flex:1; }
+  .shop-meta{ display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
+  .shop-price{ font-family:var(--font-mono); font-weight:800; font-size:15px; color:var(--ink); }
+  .shop-stock{ font-family:var(--font-mono); font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+  .shop-stock.in{ background:rgba(34,197,94,.12); color:var(--green-dark); }
+  .shop-stock.low{ background:rgba(251,191,36,.16); color:var(--yellow-dark); }
+  .shop-stock.out{ background:rgba(107,114,128,.15); color:#6B7280; }
+  .shop-disclaimer{ margin-top:24px; font-size:12.5px; color:var(--ink-fade); font-style:italic; }
+
+  /* ---------- Torii section (Home only) ---------- */
+  .torii-section{ background:var(--mist); }
+  .torii-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  @media (max-width:900px){ .torii-grid{ grid-template-columns:1fr; } }
+  .torii-photo-frame{ position:relative; border-radius:20px; overflow:hidden; border:4px solid var(--red); box-shadow:var(--shadow-lg); }
+  .torii-photo-frame::after{ content:"⛩"; position:absolute; top:10px; right:14px; font-size:26px; filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+  .torii-copy p{ color:var(--ink-fade); font-size:15.5px; margin-bottom:16px; }
+  .torii-copy p:last-child{ margin-bottom:0; }
+
+  /* ---------- Three pillars (Home only) ---------- */
+  .pillars-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:900px){ .pillars-grid{ grid-template-columns:1fr; } }
+  .pillar-card{ background:var(--paper); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .2s ease, box-shadow .2s ease; }
+  .pillar-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
+  .pillar-icon{ height:150px; display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--yellow); }
+  .pillar-icon svg{ width:54px; height:54px; }
+  .pillar-photo{ height:150px; width:100%; object-fit:cover; }
+  .pillar-body{ padding:20px 22px 24px; }
+  .pillar-card h3{ font-size:18px; font-weight:800; margin-bottom:8px; }
+  .pillar-card p{ font-size:14px; color:var(--ink-fade); }
+
+  /* ---------- Events: blog-style cards (dedicated page + Home teaser strip) ---------- */
+  .events-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:26px; }
+  .events-strip{ display:flex; gap:16px; overflow-x:auto; padding:6px 2px 14px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .events-strip .event-card{ flex:0 0 250px; scroll-snap-align:start; }
+  .event-card{
+    position:relative; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px 20px 20px;
+    box-shadow:var(--shadow-sm); transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .event-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .event-card-date{
+    position:absolute; top:-14px; left:20px; background:var(--red); color:#fff; border-radius:10px; padding:5px 12px;
+    text-align:center; font-family:var(--font-mono); border:3px solid #fff; box-shadow:var(--shadow-sm);
+  }
+  .event-card-date.tbd{ background:var(--ink-soft); }
+  .event-card-date .d{ font-size:18px; font-weight:800; line-height:1; display:block; }
+  .event-card-date .m{ font-size:9.5px; letter-spacing:.08em; }
+  .event-status{ position:absolute; top:16px; right:16px; font-family:var(--font-mono); font-size:10px; font-weight:700; padding:4px 9px; border-radius:999px; }
+  .event-status.soon{ background:rgba(59,130,246,.12); color:var(--blue-dark); }
+  .event-status.free{ background:rgba(34,197,94,.12); color:var(--green-dark); }
+  .event-card h3{ margin-top:18px; font-size:16.5px; font-weight:800; margin-bottom:8px; padding-right:64px; }
+  .event-card p{ font-size:13.5px; color:var(--ink-fade); }
+  .event-card .event-time{ display:block; margin-top:10px; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-fade); }
+
+  /* ---------- Location (Home only) ---------- */
+  .loc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  @media (max-width:900px){ .loc-grid{ grid-template-columns:1fr; } }
+  .loc-photo{ border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-lg); border:3px solid var(--red); }
+  .loc-contacts{ display:flex; flex-direction:column; gap:14px; margin-top:26px; }
+  .loc-contact{ display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink); background:var(--mist); border:1px solid var(--line); border-radius:14px; padding:14px 16px; transition:background .15s ease; }
+  .loc-contact:hover{ background:var(--mist-deep); }
+  .loc-contact svg{ width:22px; height:22px; color:var(--red-dark); flex-shrink:0; }
+  .loc-contact strong{ display:block; font-size:14.5px; }
+  .loc-contact span{ font-size:12.5px; color:var(--ink-fade); }
+
+  /* ---------- Footer (persistent across all pages) ---------- */
+  footer{ background:var(--ink); color:#9CA3AF; padding:56px 0 130px; }
+  .foot-top{ display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:36px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .foot-brand{ max-width:320px; }
+  .foot-brand .brand{ margin-bottom:12px; }
+  .foot-brand p{ font-size:13.5px; color:#9CA3AF; }
+  .foot-cols{ display:flex; gap:56px; flex-wrap:wrap; }
+  .foot-col h5{ color:#fff; font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:14px; }
+  .foot-col a, .foot-col span{ display:block; font-size:13.5px; color:#9CA3AF; text-decoration:none; margin-bottom:9px; background:none; border:none; padding:0; cursor:pointer; text-align:left; font-family:var(--font-body); }
+  .foot-col a:hover{ color:#fff; }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:24px; font-family:var(--font-mono); font-size:12px; }
+  .foot-bottom .blink{ animation:cursorBlink 1.1s steps(1) infinite; }
+
+  /* ---------- RPG dialogue modal (signature interaction) ---------- */
+  .rpg-overlay{
+    position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.6); display:flex; align-items:flex-end; justify-content:center;
+    padding:0; backdrop-filter:blur(2px);
+  }
+  .rpg-overlay[hidden]{ display:none; }
+  @media (min-width:640px){ .rpg-overlay{ align-items:center; padding:24px; } }
+  .rpg-box{
+    width:100%; max-width:560px; background:var(--ink); border-radius:14px 14px 0 0;
+    padding:7px; box-shadow:var(--shadow-lg); position:relative; animation:rpgUp .18s ease-out;
+  }
+  @media (min-width:640px){ .rpg-box{ border-radius:14px; } }
+  @keyframes rpgUp{ from{ transform:translateY(24px); opacity:0;} to{ transform:translateY(0); opacity:1;} }
+  .rpg-frame{
+    background:#FFFDF6; border:3px solid #fff; border-radius:9px; box-shadow:inset 0 0 0 3px var(--ink);
+    padding:19px 21px 23px; font-family:var(--font-mono);
+  }
+  .rpg-box-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
+  .rpg-photo{ display:none; width:100%; height:150px; object-fit:cover; border-radius:8px; margin-bottom:12px; border:2px solid var(--ink); }
+  .rpg-photo.show{ display:block; }
+  .rpg-badge{ font-size:11px; font-weight:700; letter-spacing:.08em; padding:4px 10px; border-radius:999px; color:#fff; text-transform:uppercase; }
+  .rpg-close{ background:none; border:2px solid var(--ink); color:var(--ink); border-radius:8px; width:30px; height:30px; cursor:pointer; font-family:var(--font-mono); }
+  .rpg-close:hover{ background:var(--ink); color:#fff; }
+  .rpg-frame h3{ font-family:var(--font-mono); font-size:21px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; margin:6px 0 10px; color:var(--ink); }
+  .rpg-frame p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:14px; }
+  .rpg-frame ul{ margin-bottom:14px; }
+  .rpg-frame li{ font-size:13.5px; padding:6px 0; border-top:1px dashed var(--line); }
+  .rpg-frame li:first-child{ border-top:none; }
+  .rpg-note{ font-size:11.5px !important; color:var(--ink-fade) !important; font-style:italic; }
+  .rpg-continue{
+    margin-top:6px; width:100%; background:var(--ink); color:var(--yellow); border:none; border-radius:9px;
+    padding:12px; font-family:var(--font-mono); font-weight:700; font-size:13.5px; letter-spacing:.04em; text-transform:uppercase; cursor:pointer;
+  }
+  .rpg-continue:hover{ background:var(--ink-soft); }
+
+  /* ---------- Walking Pikachu strip (unchanged, always fixed above the footer) ---------- */
+  .pika-strip{
+    position:fixed; left:0; right:0; bottom:0; height:58px; z-index:45; overflow:hidden; pointer-events:none;
+  }
+  .pika-strip::before{
+    content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(17,24,39,.12), transparent);
+  }
+  .pika-walker{
+    position:absolute; bottom:6px; width:46px; height:46px; left:-60px;
+    animation: pikaWalk 16s linear infinite;
+  }
+  .pika-walker svg{ width:100%; height:100%; overflow:visible; }
+  @keyframes pikaWalk{ 0%{ transform:translateX(0);} 100%{ transform:translateX(calc(100vw + 100px));} }
+  .pika-frame-a{ animation: pikaBlinkA .32s steps(1) infinite; transform-origin:center bottom; }
+  .pika-frame-b{ animation: pikaBlinkB .32s steps(1) infinite; transform-origin:center bottom; }
+  @keyframes pikaBlinkA{ 0%,50%{opacity:1;} 50.01%,100%{opacity:0;} }
+  @keyframes pikaBlinkB{ 0%,50%{opacity:0;} 50.01%,100%{opacity:1;} }
+
+  @media (max-width:480px){
+    .pika-strip{ height:38px; }
+    .pika-walker{ width:30px; height:30px; }
+  }
+  @media (max-width:360px){
+    .pika-strip{ display:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pika-walker{ animation:none; left:20px; }
+    .status-dot{ animation:none; }
+    .scroll-cue{ animation:none; }
+    .pika-frame-a, .pika-frame-b{ animation:none; }
+    .pika-frame-b{ display:none; }
+    .page.active{ animation:none; }
+    .screen-fade{ transition:none; }
+    .truck-pin.hit .pin-inner{ animation:none; }
+    .truck-pin.hit .pin-glow{ animation:none; }
+    .pin-pointer{ animation:none; }
+    .encounter-tag{ transition:none; }
+  }
+
+  .section-pad{ padding:96px 0; }
+  @media (max-width:640px){ .section-pad{ padding:66px 0; } }
+  .bg-mist{ background:var(--mist); }
+</style>
+
+<a href="#main" class="visually-hidden">Saltar al contenido principal</a>
+
+<div class="screen-fade" id="screenFade" aria-hidden="true"></div>
+
+<div class="navwrap">
+  <nav class="navbar" aria-label="Navegación principal">
+    <button class="brand" data-page="home">
+      <img src="{{LOGO}}" alt="Logo de Zona Safari">
+      <span>ZONA SAFARI</span>
+    </button>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#home" data-page="home" class="active-tab">Inicio</a></li>
+      <li><a href="#trucks" data-page="trucks">Food Trucks</a></li>
+      <li><a href="#pokemart" data-page="pokemart">Poké Mart</a></li>
+      <li><a href="#eventos" data-page="eventos">Eventos</a></li>
+    </ul>
+    <span class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      ¡ABIERTO!<span class="status-hours">&nbsp;· Palmares</span>
+    </span>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ================= PAGE: HOME ================= -->
+  <section id="page-home" class="page active">
+
+    <!-- HERO -->
+    <div class="hero" style="background-image:url('{{HERO}}');">
+      <div class="hero-inner">
+        <span class="hero-eyebrow">Plaza gastronómica temática · Palmares, Costa Rica</span>
+        <h1 class="comic-outline">¡Bienvenido a<br>Zona Safari!</h1>
+        <p class="hero-sub">Tu próxima aventura gastronómica en Palmares.</p>
+        <p class="hero-text">Food trucks de emprendedores locales, una tienda que parece sacada de un videojuego y la pantalla más grande de Occidente para no perderte ni un partido. La única plaza temática de Costa Rica te está esperando.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" data-goto="trucks"><span class="btn-cursor">▶</span> Iniciar Ruta Gastronómica</button>
+          <button class="btn btn-ghost" data-goto="pokemart">Ver el Poké Mart</button>
+        </div>
+      </div>
+      <span class="scroll-cue">EXPLORAR <br>▼</span>
+    </div>
+
+    <!-- FOOD TRUCKS TEASER (Pokémon map) -->
+    <section class="section-pad">
+      <div class="container">
+        <span class="eyebrow">Variedad gastronómica</span>
+        <h2 class="section-title">Elegí tu ruta de sabor</h2>
+        <p class="section-sub">Cada food truck es su propio gimnasio. Explorá el mapa o la lista y descubrí quién te espera.</p>
+
+        <div class="truck-map-block">
+          <div class="map-screen" role="img" aria-label="Mapa ilustrado de Zona Safari con caminos, el Torii de entrada y la ubicación de los food trucks">
+            <img class="town-map-img" src="{{TOWN_MAP_PHOTO}}" alt="Mapa estilo Pokémon de Zona Safari con los food trucks Carmín, Manada Coyote y Café del Coleccionista">
+            <button class="truck-pin" style="left:39%; top:38%; width:11%; height:30%;" data-truck="carmin" aria-label="Ver Carmín">
+              <span class="pin-pointer" aria-hidden="true">👇</span>
+              <span class="pin-inner"><span class="pin-glow" aria-hidden="true"></span></span>
+              <span class="pin-label">Carmín</span>
+            </button>
+            <button class="truck-pin" style="left:56.5%; top:60%; width:11%; height:22%;" data-truck="coyote" aria-label="Ver Manada Coyote">
+              <span class="pin-pointer" aria-hidden="true">👇</span>
+              <span class="pin-inner"><span class="pin-glow" aria-hidden="true"></span></span>
+              <span class="pin-label">Manada Coyote</span>
+            </button>
+            <button class="truck-pin" style="left:17%; top:63.5%; width:11%; height:22%;" data-truck="cafe" aria-label="Ver Café del Coleccionista">
+              <span class="pin-pointer" aria-hidden="true">👇</span>
+              <span class="pin-inner"><span class="pin-glow" aria-hidden="true"></span></span>
+              <span class="pin-label">Café</span>
+            </button>
+          </div>
+          <div class="truck-list-panel">
+            <span class="map-corner tl" aria-hidden="true"></span>
+            <span class="map-corner tr" aria-hidden="true"></span>
+            <span class="map-corner bl" aria-hidden="true"></span>
+            <span class="map-corner br" aria-hidden="true"></span>
+            <ul class="truck-list">
+              <li><button data-truck="carmin"><span class="list-icon">🍕</span><span class="list-text"><strong>Carmín</strong><span>Pizza napolitana & focaccia</span></span><span class="hand-cursor" aria-hidden="true">👉</span></button></li>
+              <li><button data-truck="coyote"><span class="list-icon">🔥</span><span class="list-text"><strong>Manada Coyote</strong><span>BBQ texano ahumado</span></span><span class="hand-cursor" aria-hidden="true">👉</span></button></li>
+              <li><button data-truck="cafe"><span class="list-icon">☕</span><span class="list-text"><strong>Café del Coleccionista</strong><span>Café de especialidad</span></span><span class="hand-cursor" aria-hidden="true">👉</span></button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="center" style="margin-top:30px;">
+          <button class="btn btn-ghost" data-goto="trucks">Ver ruta completa y menús »</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TORII -->
+    <section class="torii-section section-pad">
+      <div class="container torii-grid">
+        <div class="torii-photo-frame">
+          <img src="{{TORII}}" alt="Torii rojo que marca la entrada a la zona de comidas de Zona Safari">
+        </div>
+        <div class="torii-copy">
+          <span class="eyebrow">El corazón de Zona Safari</span>
+          <h2 class="section-title">El Torii: tu portal a la aventura</h2>
+          <p>Cruzar nuestro Torii no es solo entrar a una plaza de comidas: es cruzar el umbral hacia un mundo donde la nostalgia, los sabores y la comunidad se encuentran. Inspirado en los santuarios que marcan el límite entre lo cotidiano y lo extraordinario, nuestro arco rojo señala el inicio de cada aventura que vivís en Zona Safari.</p>
+          <p>Es, sin duda, el corazón simbólico de nuestra identidad en Palmares: un recordatorio de que aquí cada visita es una nueva expedición, con sabores por descubrir, personajes entrañables esperando y una comunidad que crece con cada evento. Bienvenido del otro lado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRES PILARES: DEPORTES Y ENTRETENIMIENTO -->
+    <section class="section-pad bg-mist">
+      <div class="container">
+        <span class="eyebrow">Deportes y entretenimiento</span>
+        <h2 class="section-title">Tres razones para quedarte todo el día</h2>
+        <p class="section-sub">Más que comida: un plan completo para pasarla bien en familia, en pareja o con amigos.</p>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
+            </div>
+            <div class="pillar-body">
+              <h3>Pantalla HD de 86″</h3>
+              <p>La pantalla más grande de Occidente para no perderte ningún partido, final o gran estreno.</p>
+            </div>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="8" rx="4"/><line x1="8" y1="11.5" x2="8" y2="14.5"/><line x1="6.5" y1="13" x2="9.5" y2="13"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="14" r="1"/></svg>
+            </div>
+            <div class="pillar-body">
+              <h3>Estación Retro Nintendo 64</h3>
+              <p>Mario Kart, Super Smash Bros. y más clásicos, disponibles para jugar en el local.</p>
+            </div>
+          </article>
+          <article class="pillar-card">
+            <img class="pillar-photo" src="{{CHANSEY}}" alt="Mascota gigante estilo Pokémon decorando la zona infantil de Zona Safari">
+            <div class="pillar-body">
+              <h3>Zona Infantil Safari</h3>
+              <p>Un espacio seguro decorado con Pokémones gigantes, perfecto para fotos en familia.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POKÉ MART TEASER -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="mart-grid" style="color:inherit;">
+          <div class="mart-photo-frame">
+            <img src="{{POKEMART}}" alt="Fachada real del Poké Mart en Zona Safari, con mercancía de Nintendo en sus vitrinas">
+          </div>
+          <div class="mart-copy" style="color:inherit;">
+            <span class="eyebrow blue">Zona geek</span>
+            <h2 class="section-title" style="color:var(--ink);">La tienda que parece sacada de un videojuego</h2>
+            <p style="color:var(--ink-fade);">Mercancía oficial de Nintendo, coleccionables y sorpresas para entrenadores de cualquier edad, dentro de una ambientación que mezcla Harry Potter y El Señor de los Anillos con el universo Pokémon.</p>
+            <button class="btn btn-primary" data-goto="pokemart">Visitar el Poké Mart »</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTOS TEASER -->
+    <section class="section-pad bg-mist">
+      <div class="container">
+        <span class="eyebrow green">Agenda viva</span>
+        <h2 class="section-title">Próximos eventos</h2>
+        <p class="section-sub">Música en vivo, ferias de colección y noches que se recuerdan.</p>
+        <div class="events-strip">
+          <article class="event-card">
+            <div class="event-card-date"><span class="d">18</span><span class="m">JUL</span></div>
+            <span class="event-status soon">Próximamente</span>
+            <h3>Previa Mundial & Feria de Álbumes</h3>
+            <p>Con el Profe Adrián y su colección. Venta de álbumes de mundiales y más.</p>
+            <span class="event-time">Desde mediodía</span>
+          </article>
+          <article class="event-card">
+            <div class="event-card-date"><span class="d">25</span><span class="m">JUL</span></div>
+            <span class="event-status free">Entrada gratuita</span>
+            <h3>Concierto con Terra Band</h3>
+            <p>Rock en español: Enanitos Verdes, Soda Stereo, Guns N' Roses y más.</p>
+            <span class="event-time">8:00 PM</span>
+          </article>
+          <article class="event-card">
+            <div class="event-card-date"><span class="d">15</span><span class="m">AGO</span></div>
+            <span class="event-status soon">Próximamente</span>
+            <h3>Bingo Plantas: Especial Día de la Madre</h3>
+            <p>Organizado junto a Inova Plantas.</p>
+            <span class="event-time">12 MD</span>
+          </article>
+        </div>
+        <div class="center" style="margin-top:22px;">
+          <button class="btn btn-ghost" data-goto="eventos">Ver agenda completa »</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="loc-grid">
+          <div>
+            <span class="eyebrow">Cómo llegar</span>
+            <h2 class="section-title">Tu mapa hasta Zona Safari</h2>
+            <p class="section-sub" style="margin-bottom:0;">Estamos en Palmares, Alajuela — el punto de partida perfecto para tu próxima aventura gastronómica. Escribinos si necesitás indicaciones exactas.</p>
+            <div class="loc-contacts">
+              <a class="loc-contact" href="https://wa.me/50684856024" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span><strong>WhatsApp</strong><span>8485-6024</span></span>
+              </a>
+              <a class="loc-contact" href="https://instagram.com/plazazonasafari" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+                <span><strong>Instagram</strong><span>@plazazonasafari</span></span>
+              </a>
+              <div class="loc-contact" style="cursor:default;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span><strong>Palmares, Alajuela</strong><span>Costa Rica</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="loc-photo">
+            <img src="{{SIGNPOST}}" alt="Letrero de rutas estilo videojuego a la entrada de Zona Safari, con distancias a distintas ciudades ficticias">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ================= PAGE: FOOD TRUCKS ================= -->
+  <section id="page-trucks" class="page">
+    <div class="page-head container">
+      <span class="eyebrow">Variedad gastronómica</span>
+      <h2 class="section-title">El mapa completo de la ruta</h2>
+      <p class="section-sub">Cuatro food trucks de emprendedores locales, cuatro estilos distintos. Cada uno es su propio gimnasio: entrá y ganá tu insignia de sabor.</p>
+    </div>
+    <div class="container section-pad" style="padding-top:14px;">
+      <div class="truck-map-block">
+        <div class="map-screen" role="img" aria-label="Mapa ilustrado de Zona Safari con caminos, el Torii de entrada y la ubicación de los food trucks">
+          <img class="town-map-img" src="{{TOWN_MAP_PHOTO}}" alt="Mapa estilo Pokémon de Zona Safari con los food trucks Carmín, Manada Coyote y Café del Coleccionista">
+          <button class="truck-pin" style="left:39%; top:38%; width:11%; height:30%;" data-truck="carmin" aria-label="Ver Carmín">
+            <span class="pin-pointer" aria-hidden="true">👇</span>
+            <span class="pin-inner"><span class="pin-glow" aria-hidden="true"></span></span>
+            <span class="pin-label">Carmín</span>
+          </button>
+          <button class="truck-pin" style="left:56.5%; top:60%; width:11%; height:22%;" data-truck="coyote" aria-label="Ver Manada Coyote">
+            <span class="pin-pointer" aria-hidden="true">👇</span>
+            <span class="pin-inner"><span class="pin-glow" aria-hidden="true"></span></span>
+            <span class="pin-label">Manada Coyote</span>
+          </button>
+          <button class="truck-pin" style="left:17%; top:63.5%; width:11%; height:22%;" data-truck="cafe" aria-label="Ver Café del Coleccionista">
+            <span class="pin-pointer" aria-hidden="true">👇</span>
+            <span class="pin-inner"><span class="pin-glow" aria-hidden="true"></span></span>
+            <span class="pin-label">Café</span>
+          </button>
+        </div>
+        <div class="truck-list-panel">
+          <span class="map-corner tl" aria-hidden="true"></span>
+          <span class="map-corner tr" aria-hidden="true"></span>
+          <span class="map-corner bl" aria-hidden="true"></span>
+          <span class="map-corner br" aria-hidden="true"></span>
+          <ul class="truck-list">
+            <li><button data-truck="carmin"><span class="list-icon">🍕</span><span class="list-text"><strong>Carmín</strong><span>Pizza napolitana & focaccia</span></span><span class="hand-cursor" aria-hidden="true">👉</span></button></li>
+            <li><button data-truck="coyote"><span class="list-icon">🔥</span><span class="list-text"><strong>Manada Coyote</strong><span>BBQ texano ahumado</span></span><span class="hand-cursor" aria-hidden="true">👉</span></button></li>
+            <li><button data-truck="cafe"><span class="list-icon">☕</span><span class="list-text"><strong>Café del Coleccionista</strong><span>Café de especialidad</span></span><span class="hand-cursor" aria-hidden="true">👉</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mystery-note">
+        <strong>❓ ??? Food Truck</strong>
+        <p>Un cuarto explorador se une pronto a la ruta. Seguinos en Instagram para descubrir quién llega.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: POKÉ MART ================= -->
+  <section id="page-pokemart" class="page">
+    <div class="page-head container">
+      <span class="eyebrow blue">Zona geek</span>
+      <h2 class="section-title">Poké Mart</h2>
+      <p class="section-sub">La tienda que parece sacada de un videojuego.</p>
+    </div>
+    <div class="mart-section section-pad" style="padding-top:24px;">
+      <div class="container">
+        <div class="mart-grid">
+          <div class="mart-photo-frame">
+            <img src="{{POKEMART}}" alt="Fachada real del Poké Mart en Zona Safari, con mercancía de Nintendo en sus vitrinas">
+          </div>
+          <div class="mart-copy">
+            <p>Nuestro Poké Mart vende mercancía oficial de Nintendo, coleccionables y sorpresas para entrenadores de cualquier edad — todo dentro de una ambientación que mezcla Harry Potter y El Señor de los Anillos con el universo Pokémon. Entrás por curiosidad, salís con una bolsa llena.</p>
+            <div class="mart-icons">
+              <div class="mart-icon-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="11" rx="3"/><line x1="8" y1="12.5" x2="8" y2="12.5"/><line x1="16" y1="12.5" x2="16" y2="12.5"/><path d="M9 4h6l-1.5 3h-3z"/></svg>
+                <div><strong>Mercancía Nintendo</strong><span>Coleccionables oficiales</span></div>
+              </div>
+              <div class="mart-icon-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L14.5 9 L21 9 L15.8 13.2 L17.8 20 L12 15.8 L6.2 20 L8.2 13.2 L3 9 L9.5 9 Z"/></svg>
+                <div><strong>Rincón Harry Potter</strong><span>Decoración temática</span></div>
+              </div>
+              <div class="mart-icon-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+                <div><strong>Rincón Tierra Media</strong><span>Ambientación LOTR</span></div>
+              </div>
+              <div class="mart-icon-card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 12a4 4 0 0 0 4-4"/><path d="M12 12a4 4 0 0 1-4 4"/></svg>
+                <div><strong>Coleccionables</strong><span>Ediciones limitadas</span></div>
+              </div>
+            </div>
+            <p class="mart-shopnote">Visitá también <a href="https://instagram.com/itemshopcr" target="_blank" rel="noopener">@itemshopcr</a>, nuestra tienda aliada de coleccionables dentro de la plaza.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-pad">
+      <div class="container">
+        <span class="eyebrow blue">Catálogo</span>
+        <h2 class="section-title">Catálogo del Poké Mart</h2>
+        <p class="section-sub">Una muestra de lo que encontrás en tienda. Stock y precios pueden variar.</p>
+        <div class="shop-grid">
+          <article class="shop-card">
+            <div class="shop-art nintendo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="11" rx="3"/><line x1="8" y1="12.5" x2="8" y2="12.5"/><line x1="16" y1="12.5" x2="16" y2="12.5"/><path d="M9 4h6l-1.5 3h-3z"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">Nintendo</span>
+              <h3>Peluche Pikachu Coleccionable</h3>
+              <p>Peluche oficial, ideal para coleccionistas y regalo.</p>
+              <div class="shop-meta"><span class="shop-price">₡12.500</span><span class="shop-stock in">En stock</span></div>
+            </div>
+          </article>
+          <article class="shop-card">
+            <div class="shop-art nintendo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="11" rx="3"/><line x1="8" y1="12.5" x2="8" y2="12.5"/><line x1="16" y1="12.5" x2="16" y2="12.5"/><path d="M9 4h6l-1.5 3h-3z"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">Nintendo</span>
+              <h3>Peluche Snorlax Gigante</h3>
+              <p>Tamaño XL, perfecto para abrazar mientras esperás tu pedido.</p>
+              <div class="shop-meta"><span class="shop-price">₡18.900</span><span class="shop-stock low">Últimas unidades</span></div>
+            </div>
+          </article>
+          <article class="shop-card">
+            <div class="shop-art nintendo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="11" rx="3"/><line x1="8" y1="12.5" x2="8" y2="12.5"/><line x1="16" y1="12.5" x2="16" y2="12.5"/><path d="M9 4h6l-1.5 3h-3z"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">Nintendo</span>
+              <h3>Llavero Poké Ball</h3>
+              <p>Llavero metálico, resistente para el uso diario.</p>
+              <div class="shop-meta"><span class="shop-price">₡3.500</span><span class="shop-stock in">En stock</span></div>
+            </div>
+          </article>
+          <article class="shop-card is-out">
+            <div class="shop-art nintendo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="11" rx="3"/><line x1="8" y1="12.5" x2="8" y2="12.5"/><line x1="16" y1="12.5" x2="16" y2="12.5"/><path d="M9 4h6l-1.5 3h-3z"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">Nintendo</span>
+              <h3>Set Cartas TCG Booster</h3>
+              <p>Sobre sorpresa de cartas coleccionables.</p>
+              <div class="shop-meta"><span class="shop-price">₡4.200</span><span class="shop-stock out">Agotado</span></div>
+            </div>
+          </article>
+          <article class="shop-card">
+            <div class="shop-art hp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L14.5 9 L21 9 L15.8 13.2 L17.8 20 L12 15.8 L6.2 20 L8.2 13.2 L3 9 L9.5 9 Z"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">Harry Potter</span>
+              <h3>Taza Casas de Hogwarts</h3>
+              <p>Cerámica con los escudos de las cuatro casas.</p>
+              <div class="shop-meta"><span class="shop-price">₡8.900</span><span class="shop-stock in">En stock</span></div>
+            </div>
+          </article>
+          <article class="shop-card">
+            <div class="shop-art hp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L14.5 9 L21 9 L15.8 13.2 L17.8 20 L12 15.8 L6.2 20 L8.2 13.2 L3 9 L9.5 9 Z"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">Harry Potter</span>
+              <h3>Taza Térmica Deathly Hallows</h3>
+              <p>Cambia de color con bebidas calientes.</p>
+              <div class="shop-meta"><span class="shop-price">₡10.500</span><span class="shop-stock in">En stock</span></div>
+            </div>
+          </article>
+          <article class="shop-card">
+            <div class="shop-art lotr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">El Señor de los Anillos</span>
+              <h3>Réplica Anillo Único</h3>
+              <p>Réplica con inscripción grabada, incluye cadena.</p>
+              <div class="shop-meta"><span class="shop-price">₡15.900</span><span class="shop-stock in">En stock</span></div>
+            </div>
+          </article>
+          <article class="shop-card">
+            <div class="shop-art lotr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="shop-body">
+              <span class="shop-cat">El Señor de los Anillos</span>
+              <h3>Figura Gandalf Coleccionable</h3>
+              <p>Figura detallada de edición limitada.</p>
+              <div class="shop-meta"><span class="shop-price">₡21.000</span><span class="shop-stock low">Últimas unidades</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="shop-disclaimer">Precios referenciales en colones costarricenses (₡). Consultá disponibilidad y stock actualizado en tienda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE: EVENTOS ================= -->
+  <section id="page-eventos" class="page">
+    <div class="page-head container">
+      <span class="eyebrow green">Agenda viva</span>
+      <h2 class="section-title">Próximos eventos</h2>
+      <p class="section-sub">Música en vivo, ferias de colección y noches que se recuerdan. Esta es nuestra próxima ronda de aventuras — sumate.</p>
+    </div>
+    <div class="container section-pad" style="padding-top:14px;">
+      <div class="events-grid">
+        <article class="event-card">
+          <div class="event-card-date"><span class="d">18</span><span class="m">JUL</span></div>
+          <span class="event-status soon">Próximamente</span>
+          <h3>Previa Mundial & Feria de Álbumes</h3>
+          <p>Con el Profe Adrián y su colección. Venta de álbumes de mundiales y más.</p>
+          <span class="event-time">Desde mediodía</span>
+        </article>
+        <article class="event-card">
+          <div class="event-card-date"><span class="d">25</span><span class="m">JUL</span></div>
+          <span class="event-status free">Entrada gratuita</span>
+          <h3>Concierto con Terra Band — Noche de Rock</h3>
+          <p>Rock en español: Enanitos Verdes, Soda Stereo, Guns N' Roses y más.</p>
+          <span class="event-time">8:00 PM</span>
+        </article>
+        <article class="event-card">
+          <div class="event-card-date"><span class="d">15</span><span class="m">AGO</span></div>
+          <span class="event-status soon">Próximamente</span>
+          <h3>Bingo Plantas: Especial Día de la Madre</h3>
+          <p>Organizado junto a Inova Plantas.</p>
+          <span class="event-time">12 MD</span>
+        </article>
+        <article class="event-card">
+          <div class="event-card-date"><span class="d">29</span><span class="m">AGO</span></div>
+          <span class="event-status soon">Próximamente</span>
+          <h3>Festival Fantasía Medieval 2026</h3>
+          <p>Música medieval en vivo, concurso de cosplay, oráculo del pasado, concurso de dibujo y venta de pociones y artículos medievales.</p>
+          <span class="event-time">12 MD – 11 PM</span>
+        </article>
+        <article class="event-card">
+          <div class="event-card-date tbd"><span class="d">?</span><span class="m">AGO</span></div>
+          <span class="event-status soon">Próximamente</span>
+          <h3>Taller: Pintá Figuras de Anime</h3>
+          <p>Fecha exacta por definir en agosto — consultá disponibilidad en el local.</p>
+          <span class="event-time">Por confirmar</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <button class="brand" data-page="home"><img src="{{LOGO}}" alt="Logo de Zona Safari"><span>ZONA SAFARI</span></button>
+        <p>La única plaza temática de Costa Rica. Food trucks, Poké Mart y eventos en vivo en Palmares.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Explorá</h5>
+          <a data-page="home">Inicio</a>
+          <a data-page="trucks">Food Trucks</a>
+          <a data-page="pokemart">Poké Mart</a>
+          <a data-page="eventos">Eventos</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contacto</h5>
+          <a href="https://wa.me/50684856024" target="_blank" rel="noopener">WhatsApp 8485-6024</a>
+          <a href="https://instagram.com/plazazonasafari" target="_blank" rel="noopener">@plazazonasafari</a>
+          <span>Palmares, Alajuela, CR</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Zona Safari Plaza Gastronómica</span>
+      <span>Hecho con ❤ y nostalgia 8-bit <span class="blink">▮</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- RPG DIALOGUE MODAL -->
+<div class="rpg-overlay" id="rpgModal" hidden>
+  <div class="rpg-box" role="dialog" aria-modal="true" aria-labelledby="rpgTitle">
+    <div class="rpg-frame">
+      <div class="rpg-box-head">
+        <span class="rpg-badge" id="rpgBadge"></span>
+        <button class="rpg-close" onclick="closeRpg()" aria-label="Cerrar menú">✕</button>
+      </div>
+      <img id="rpgPhoto" class="rpg-photo" alt="">
+      <h3 id="rpgTitle"></h3>
+      <p id="rpgDesc"></p>
+      <ul id="rpgItems"></ul>
+      <p class="rpg-note">Menú completo y precios disponibles en el local.</p>
+      <button class="rpg-continue" onclick="closeRpg()">Cerrar ▼</button>
+    </div>
+  </div>
+</div>
+
+<!-- WALKING PIKACHU (unchanged) -->
+<div class="pika-strip" aria-hidden="true">
+  <div class="pika-walker">
+    <svg viewBox="0 0 32 32">
+      <g class="pika-frame-a">
+        <polygon points="2,15 5,11 6,16 3,19" fill="#F5CC00" stroke="#1a1a1a" stroke-width="0.6"/>
+        <rect x="4" y="4" width="2" height="4" fill="#1a1a1a"/>
+        <rect x="4" y="6" width="2" height="4" fill="#FFDE00"/>
+        <rect x="10" y="2" width="2" height="5" fill="#1a1a1a"/>
+        <rect x="10" y="5" width="2" height="4" fill="#FFDE00"/>
+        <rect x="6" y="8" width="8" height="8" rx="1.5" fill="#FFDE00"/>
+        <rect x="10" y="11" width="1.6" height="1.6" fill="#1a1a1a"/>
+        <circle cx="12.4" cy="13.6" r="1.3" fill="#EE1515"/>
+        <rect x="5.5" y="16" width="9" height="6" rx="1.5" fill="#FFDE00"/>
+        <rect x="6" y="18.5" width="2" height="1.4" fill="#1a1a1a"/>
+        <rect x="4.5" y="17" width="1.6" height="2.6" rx="0.6" fill="#1a1a1a"/>
+        <rect x="14" y="17" width="1.6" height="2.6" rx="0.6" fill="#1a1a1a"/>
+        <rect x="6.5" y="22" width="2.4" height="3" rx="0.8" fill="#1a1a1a"/>
+        <rect x="11.5" y="21" width="2.4" height="2" rx="0.8" fill="#1a1a1a"/>
+      </g>
+      <g class="pika-frame-b">
+        <polygon points="2,15 5,11 6,16 3,19" fill="#F5CC00" stroke="#1a1a1a" stroke-width="0.6"/>
+        <rect x="4" y="4" width="2" height="4" fill="#1a1a1a"/>
+        <rect x="4" y="6" width="2" height="4" fill="#FFDE00"/>
+        <rect x="10" y="2" width="2" height="5" fill="#1a1a1a"/>
+        <rect x="10" y="5" width="2" height="4" fill="#FFDE00"/>
+        <rect x="6" y="8" width="8" height="8" rx="1.5" fill="#FFDE00"/>
+        <rect x="10" y="11" width="1.6" height="1.6" fill="#1a1a1a"/>
+        <circle cx="12.4" cy="13.6" r="1.3" fill="#EE1515"/>
+        <rect x="5.5" y="16" width="9" height="6" rx="1.5" fill="#FFDE00"/>
+        <rect x="6" y="18.5" width="2" height="1.4" fill="#1a1a1a"/>
+        <rect x="4.5" y="17" width="1.6" height="2.6" rx="0.6" fill="#1a1a1a"/>
+        <rect x="14" y="17" width="1.6" height="2.6" rx="0.6" fill="#1a1a1a"/>
+        <rect x="11.5" y="21" width="2.4" height="3" rx="0.8" fill="#1a1a1a"/>
+        <rect x="6.5" y="21" width="2.4" height="2" rx="0.8" fill="#1a1a1a"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navlinks');
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    /* ---------- RPG dialogue modal (shared by every food truck trigger) ---------- */
+    var trucks = {
+      carmin: {
+        title: 'Carmín', color: '#EF4444',
+        desc: '»  CARMÍN te muestra su menú de pizza napolitana y focaccias artesanales.',
+        items: ['Margherita Napolitana', 'Focaccia de la Casa', 'Pizza del Explorador (rotativa)']
+      },
+      coyote: {
+        title: 'Manada Coyote', color: '#B45309', photo: '{{COYOTE}}',
+        desc: '»  MANADA COYOTE abre su ahumador y te reta con su menú BBQ.',
+        items: ['Brisket ahumado 12h', 'Costillas BBQ', 'Burger Coyote con queso derretido']
+      },
+      cafe: {
+        title: 'Café del Coleccionista', color: '#6D28D9',
+        desc: '»  CAFÉ DEL COLECCIONISTA te invita a su barra de especialidad.',
+        items: ['Espresso de especialidad', 'Latte de temporada', 'Repostería artesanal']
+      }
+    };
+
+    var lastFocused = null;
+    window.openRpg = function(id){
+      var t = trucks[id];
+      if(!t) return;
+      document.getElementById('rpgBadge').textContent = t.title.toUpperCase();
+      document.getElementById('rpgBadge').style.background = t.color;
+      var photo = document.getElementById('rpgPhoto');
+      if(t.photo){ photo.src = t.photo; photo.alt = t.title; photo.classList.add('show'); }
+      else { photo.classList.remove('show'); photo.removeAttribute('src'); }
+      document.getElementById('rpgTitle').textContent = t.title;
+      document.getElementById('rpgDesc').textContent = t.desc;
+      var ul = document.getElementById('rpgItems');
+      ul.innerHTML = '';
+      t.items.forEach(function(item){
+        var li = document.createElement('li');
+        li.textContent = '›  ' + item;
+        ul.appendChild(li);
+      });
+      var modal = document.getElementById('rpgModal');
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      lastFocused = document.activeElement;
+      modal.focus();
+    };
+    window.closeRpg = function(){
+      var modal = document.getElementById('rpgModal');
+      if(modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if(lastFocused) lastFocused.focus();
+    };
+    document.getElementById('rpgModal').addEventListener('click', function(e){
+      if(e.target === this) closeRpg();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !document.getElementById('rpgModal').hidden) closeRpg();
+    });
+
+    /* Chromium can leave a CSS transition "stuck" on a property once a same-property
+       keyframe animation on the same element has run; forcing a reflow after the
+       one-shot bounce animation ends resets it so hover/active scaling keeps working. */
+    function settlePinBadge(pin){
+      var badge = pin.querySelector('.pin-inner');
+      pin.classList.remove('hit');
+      badge.style.transition = 'none';
+      void badge.offsetWidth;
+      badge.style.transition = '';
+    }
+
+    /* ---------- Pokémon-style "encounter" on map pins / list items ---------- */
+    function showEncounterTag(pin, name){
+      var tag = pin.querySelector('.encounter-tag');
+      if(!tag){
+        tag = document.createElement('span');
+        tag.className = 'encounter-tag';
+        pin.appendChild(tag);
+      }
+      tag.textContent = '¡Apareció ' + name + '!';
+      tag.classList.remove('show');
+      void tag.offsetWidth;
+      tag.classList.add('show');
+      setTimeout(function(){ tag.classList.remove('show'); }, 900);
+    }
+
+    function encounterTruck(id, originEl){
+      var t = trucks[id];
+      if(!t) return;
+      var block = originEl.closest('.truck-map-block') || document;
+      block.querySelectorAll('[data-truck]').forEach(function(el){ el.classList.remove('is-active'); });
+      block.querySelectorAll('[data-truck="' + id + '"]').forEach(function(el){ el.classList.add('is-active'); });
+      var pin = block.querySelector('.truck-pin[data-truck="' + id + '"]');
+      var delay = 0;
+      if(pin){
+        pin.classList.remove('hit');
+        void pin.offsetWidth;
+        pin.classList.add('hit');
+        showEncounterTag(pin, t.title);
+        setTimeout(function(){ settlePinBadge(pin); }, 620);
+        delay = 480;
+      }
+      setTimeout(function(){ openRpg(id); }, delay);
+    }
+
+    /* ---------- SPA navigation with screen-fade transition ---------- */
+    var screenFade = document.getElementById('screenFade');
+    var currentPage = 'home';
+
+    function setActiveTab(page){
+      document.querySelectorAll('.navlinks a[data-page]').forEach(function(a){
+        a.classList.toggle('active-tab', a.dataset.page === page);
+      });
+    }
+
+    function goTo(page, skipHistory){
+      if(!document.getElementById('page-' + page)) page = 'home';
+      if(page === currentPage) return;
+      closeRpg();
+      screenFade.classList.add('show');
+      setTimeout(function(){
+        document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+        document.getElementById('page-' + page).classList.add('active');
+        currentPage = page;
+        setActiveTab(page);
+        window.scrollTo(0, 0);
+        if(!skipHistory){ history.pushState({ page: page }, '', '#' + page); }
+        requestAnimationFrame(function(){ screenFade.classList.remove('show'); });
+      }, 260);
+    }
+    window.goTo = goTo;
+
+    document.addEventListener('click', function(e){
+      var navEl = e.target.closest('[data-page], [data-goto]');
+      if(navEl){
+        e.preventDefault();
+        goTo(navEl.dataset.page || navEl.dataset.goto);
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      var truckEl = e.target.closest('[data-truck]');
+      if(truckEl){
+        encounterTruck(truckEl.dataset.truck, truckEl);
+      }
+    });
+
+    window.addEventListener('popstate', function(e){
+      var page = (e.state && e.state.page) || (location.hash.replace('#', '')) || 'home';
+      goTo(page, true);
+    });
+
+    var initial = location.hash.replace('#', '') || 'home';
+    if(!document.getElementById('page-' + initial)) initial = 'home';
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('page-' + initial).classList.add('active');
+    currentPage = initial;
+    setActiveTab(initial);
+  })();
+</script>
